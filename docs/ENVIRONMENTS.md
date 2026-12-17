@@ -9,7 +9,7 @@
 | Tracker | SAM2.1 Small视频分割 | Python3.10.18；Torch2.5.1+cu121、TorchVision0.20.1+cu121；官方SAM2源码、NumPy1.26.4 |
 | Audio，可选 | 离线VAD/ASR | OpenAI Whisper20250625；官方Silero VAD工具和用户提供的JIT权重 |
 
-这是开发服务器上的已运行版本参考，不表示所有新GPU都能直接使用相同CUDA轮子。特别是较新GPU，需要选择支持其架构的PyTorch/CUDA版本后再验证；本仓库不复制原服务器环境。
+表中列出开发时使用的版本。安装 PyTorch 时请按本机 GPU 架构和驱动选择相应的 CUDA 版本。
 
 ## 安装顺序
 
@@ -17,7 +17,7 @@
 2. 为三个服务建立各自环境，例如`.venvs/api`、`.venvs/visual`、`.venvs/tracker`。
 3. 根据GPU和CUDA，在各环境安装兼容的Torch/TorchVision；API可用CPU版本。
 4. 安装对应的`requirements/api.txt`、`visual.txt`、`tracker.txt`。按[SAM2官方说明](https://github.com/facebookresearch/sam2#installation)安装其源码；SAM2不随本仓库打包。
-5. 各环境运行`python -m pip install -e . --no-deps`，填写配置，再运行`egolens doctor`。
+5. 各环境运行`python -m pip install -e . --no-deps`，填写配置。首次导入视频后运行 `egolens doctor`，检查环境和生成的索引。
 6. 如需从原视频生成语音文本，准备Audio环境，安装`requirements/audio.txt`和合适的Torch，填写Whisper/Silero本地权重路径。
 
 ## 必需的外部资源
