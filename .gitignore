@@ -19,3 +19,7 @@ build/
 dist/
 *.tar.gz
 *.zip
+
+.ruff_cache/
+.pytest_cache/
+.coverage
